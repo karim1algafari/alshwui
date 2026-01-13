@@ -112,6 +112,7 @@ export interface Voucher {
   currency: 'YER' | 'SAR' | 'OMR';
   notes: string;
   date: string;
+  balance_type?: 'مدين' | 'دائن';
   edit_history?: VoucherEditEntry[];
   created_at?: string;
 }
@@ -165,6 +166,7 @@ export interface Waste {
   reason: string;
   date: string;
   created_at?: string;
+  updated_at?: string;
 }
 
 // NEW: Interface for OpeningBalance to accurately type initial debt/credit records
@@ -229,10 +231,10 @@ export interface OfflineOperation {
   tableName?: string;
   originalId?: string;
   tempId?: string;
-  payload: any & { 
-    image_base64_data?: string; 
-    image_mime_type?: string; 
-    image_file_name?: string; 
+  payload: any & {
+    image_base64_data?: string;
+    image_mime_type?: string;
+    image_file_name?: string;
     record_type_for_image?: 'sales' | 'purchases' | 'expenses';
   };
   timestamp: number;
